@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Azeel Studio — Create viral thumbnails & reels in minutes. Professional creator tools directly in your browser.">
+<meta name="theme-color" content="#0B0F19">
+<title>Azeel Studio — Create Thumbnails & Reels Fast</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M4 4h8v8H4z" fill="url(#lg1)" rx="2"/>
+          <path d="M16 4h8v8h-8z" fill="url(#lg2)" opacity=".7"/>
+          <path d="M4 16h8v8H4z" fill="url(#lg3)" opacity=".7"/>
+          <rect x="16" y="16" width="8" height="8" rx="4" fill="url(#lg4)"/>
+          <defs>
+            <linearGradient id="lg1" x1="4" y1="4" x2="12" y2="12" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#22D3EE"/>
+              <stop offset="1" stop-color="#A78BFA"/>
+            </linearGradient>
+            <linearGradient id="lg2" x1="16" y1="4" x2="24" y2="12" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#22D3EE"/>
+              <stop offset="1" stop-color="#A78BFA"/>
+            </linearGradient>
+            <linearGradient id="lg3" x1="4" y1="16" x2="12" y2="24" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#22D3EE"/>
+              <stop offset="1" stop-color="#A78BFA"/>
+            </linearGradient>
+            <linearGradient id="lg4" x1="16" y1="16" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#22D3EE"/>
+              <stop offset="1" stop-color="#A78BFA"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="logo-text">Azeel <span class="logo-accent">Studio</span></span>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#templates" class="nav-link">Templates</a>
+      <a href="#pricing" class="nav-link">Pricing</a>
+      <a href="#faq" class="nav-link">FAQ</a>
+      <a href="editor.html" class="nav-cta">
+        <span>Start Editing</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+
+    <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#features" class="mobile-link">Features</a>
+  <a href="#templates" class="mobile-link">Templates</a>
+  <a href="#pricing" class="mobile-link">Pricing</a>
+  <a href="#faq" class="mobile-link">FAQ</a>
+  <a href="editor.html" class="mobile-cta">Start Editing Free</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-grid"></div>
+  </div>
+
+  <div class="hero-container">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      <span>Trusted by 200,000+ creators worldwide</span>
+    </div>
+
+    <h1 class="hero-title">
+      Create viral <span class="gradient-text">thumbnails</span><br>
+      & reels in minutes.
+    </h1>
+
+    <p class="hero-sub">
+      Professional creator tools with powerful editing, templates, layers, and exports — directly in your browser. No downloads. No subscriptions needed.
+    </p>
+
+    <div class="hero-actions">
+      <a href="editor.html" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 1l2.5 5 5.5.8-4 3.9.9 5.5L9 13.5l-4.9 2.7.9-5.5L1 6.8l5.5-.8L9 1z" fill="currentColor"/></svg>
+        Start Editing Free
+      </a>
+      <a href="#templates" class="btn-secondary">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 4h14M2 9h14M2 14h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Browse Templates
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">200K+</span>
+        <span class="stat-label">Creators</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">5M+</span>
+        <span class="stat-label">Designs Made</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">500+</span>
+        <span class="stat-label">Templates</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">4.9★</span>
+        <span class="stat-label">Rating</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Mockup -->
+  <div class="hero-mockup">
+    <div class="mockup-window">
+      <div class="mockup-titlebar">
+        <div class="titlebar-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="titlebar-url">azeel.studio/editor</div>
+      </div>
+      <div class="mockup-editor">
+        <div class="mockup-sidebar">
+          <div class="ms-item active">
+            <svg width="16" height="16" fill="none" viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1" fill="currentColor"/><rect x="9" y="2" width="5" height="5" rx="1" fill="currentColor" opacity=".5"/><rect x="2" y="9" width="5" height="5" rx="1" fill="currentColor" opacity=".5"/><rect x="9" y="9" width="5" height="5" rx="1" fill="currentColor" opacity=".3"/></svg>
+          </div>
+          <div class="ms-item">
+            <svg width="16" height="16" fill="none" viewBox="0 0 16 16"><path d="M3 13V3l10 5-10 5z" fill="currentColor" opacity=".7"/></svg>
+          </div>
+          <div class="ms-item">
+            <svg width="16" height="16" fill="none" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="ms-item">
+            <svg width="16" height="16" fill="none" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+        </div>
+        <div class="mockup-canvas">
+          <div class="canvas-thumb">
+            <div class="ct-bg"></div>
+            <div class="ct-text-main">LEVEL UP</div>
+            <div class="ct-text-sub">Your Content Game</div>
+            <div class="ct-badge">PRO</div>
+          </div>
+        </div>
+        <div class="mockup-props">
+          <div class="mp-section">
+            <div class="mp-label">Font</div>
+            <div class="mp-value">Syne Bold</div>
+          </div>
+          <div class="mp-section">
+            <div class="mp-label">Size</div>
+            <div class="mp-slider"><div class="mps-fill" style="width:70%"></div></div>
+          </div>
+          <div class="mp-section">
+            <div class="mp-label">Color</div>
+            <div class="mp-colors">
+              <span style="background:#22D3EE"></span>
+              <span style="background:#A78BFA"></span>
+              <span style="background:#F8FAFC"></span>
+              <span style="background:#F59E0B"></span>
+            </div>
+          </div>
+          <div class="mp-section">
+            <div class="mp-label">Effects</div>
+            <div class="mp-tags">
+              <span class="mp-tag active">Glow</span>
+              <span class="mp-tag">Shadow</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mockup-float mockup-float-1">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.8 3.6L14 5.4l-3 2.9.7 4.1L8 10.4l-3.7 2 .7-4.1L2 5.4l4.2-.8L8 1z" fill="#F59E0B"/></svg>
+      <span>4.9 Rating</span>
+    </div>
+    <div class="mockup-float mockup-float-2">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M4 7l4 4 4-4" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round"/><path d="M2 14h12" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span>Export Done!</span>
+    </div>
+    <div class="mockup-float mockup-float-3">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" fill="#22D3EE" opacity=".2"/><path d="M5 8l2 2 4-4" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span>Autosaved</span>
+    </div>
+  </div>
+</section>
+
+<!-- TRUSTED BY -->
+<section class="trusted">
+  <div class="container">
+    <p class="trusted-label">Trusted by creators from</p>
+    <div class="trusted-logos">
+      <div class="tl-item">
+        <svg width="80" height="24" viewBox="0 0 80 24" fill="none"><text x="0" y="18" font-family="Arial" font-size="14" font-weight="700" fill="#94A3B8">YouTube</text></svg>
+      </div>
+      <div class="tl-item">
+        <svg width="80" height="24" viewBox="0 0 80 24" fill="none"><text x="0" y="18" font-family="Arial" font-size="14" font-weight="700" fill="#94A3B8">TikTok</text></svg>
+      </div>
+      <div class="tl-item">
+        <svg width="80" height="24" viewBox="0 0 80 24" fill="none"><text x="0" y="18" font-family="Arial" font-size="14" font-weight="700" fill="#94A3B8">Instagram</text></svg>
+      </div>
+      <div class="tl-item">
+        <svg width="80" height="24" viewBox="0 0 80 24" fill="none"><text x="0" y="18" font-family="Arial" font-size="14" font-weight="700" fill="#94A3B8">Twitch</text></svg>
+      </div>
+      <div class="tl-item">
+        <svg width="80" height="24" viewBox="0 0 80 24" fill="none"><text x="0" y="18" font-family="Arial" font-size="14" font-weight="700" fill="#94A3B8">Podcast</text></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Features</div>
+      <h2 class="section-title">Everything creators need,<br><span class="gradient-text">nothing they don't.</span></h2>
+      <p class="section-sub">From quick thumbnails to full reel covers — Azeel Studio has every tool you need, all in one place.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card feature-card-large">
+        <div class="fc-icon" style="--ic:#22D3EE">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><rect x="2" y="2" width="9" height="9" rx="2" fill="currentColor"/><rect x="13" y="2" width="9" height="9" rx="2" fill="currentColor" opacity=".5"/><rect x="2" y="13" width="9" height="9" rx="2" fill="currentColor" opacity=".5"/><rect x="13" y="13" width="9" height="9" rx="2" fill="currentColor" opacity=".3"/></svg>
+        </div>
+        <h3>Thumbnail Maker</h3>
+        <p>Create eye-catching YouTube thumbnails with pro-level text effects, templates, and smart cropping. 1280×720 export, pixel perfect.</p>
+        <div class="fc-preview fc-preview-thumb"></div>
+      </div>
+
+      <div class="feature-card">
+        <div class="fc-icon" style="--ic:#A78BFA">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M10 7h4M10 12h4M10 17h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Reels Creator</h3>
+        <p>Design stunning 9:16 covers for YouTube Shorts, TikTok, and Instagram Reels with motion-ready templates.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="fc-icon" style="--ic:#F59E0B">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M8 12l3 3 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Layer System</h3>
+        <p>Full layer control — drag, reorder, lock, hide, rename. Professional workflow like desktop apps.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="fc-icon" style="--ic:#10B981">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path d="M12 2v14M6 8l6-6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Smart Export</h3>
+        <p>Export at 1x, 2x, or custom scale. PNG, JPG, WebP formats with quality control and instant download.</p>
+      </div>
+
+      <div class="feature-card feature-card-large">
+        <div class="fc-icon" style="--ic:#EC4899">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path d="M12 3c0 0-6 4-6 9a6 6 0 0012 0c0-5-6-9-6-9z" stroke="currentColor" stroke-width="1.5"/><path d="M9 14s1 1 3 1 3-1 3-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Image Adjustments</h3>
+        <p>Brightness, contrast, saturation, blur, sharpen, and vignette — real-time canvas filters with no lag. Reset anytime.</p>
+        <div class="fc-preview fc-preview-adj"></div>
+      </div>
+
+      <div class="feature-card">
+        <div class="fc-icon" style="--ic:#22D3EE">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path d="M5 12H19M12 5l7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Text Effects</h3>
+        <p>Gradient text, stroke, glow, shadow, background highlight — full typography control with 50+ fonts.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="fc-icon" style="--ic:#A78BFA">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1 3-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>500+ Templates</h3>
+        <p>Browse gaming, vlog, tech, podcast, and education templates. Search and filter by category.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="fc-icon" style="--ic:#F59E0B">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".4"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <h3>Autosave & PWA</h3>
+        <p>Never lose work. Autosave to browser storage. Install as a PWA for offline editing on any device.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="howitworks">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">How It Works</div>
+      <h2 class="section-title">From blank canvas to<br><span class="gradient-text">viral content in 3 steps.</span></h2>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">
+          <svg width="32" height="32" fill="none" viewBox="0 0 32 32"><path d="M8 24V12l8-8 8 8v12H20v-7h-8v7H8z" stroke="#22D3EE" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Choose a Template</h3>
+        <p>Pick from 500+ professionally designed templates for thumbnails, reels, and social posts. Or start blank.</p>
+      </div>
+      <div class="step-connector">
+        <svg width="60" height="20" viewBox="0 0 60 20" fill="none"><path d="M0 10h55M50 5l10 5-10 5" stroke="url(#sc1)" stroke-width="1.5" stroke-linecap="round"/><defs><linearGradient id="sc1" x1="0" y1="10" x2="60" y2="10"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs></svg>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">
+          <svg width="32" height="32" fill="none" viewBox="0 0 32 32"><path d="M6 26l5-1 13-13-4-4L7 21l-1 5zM22 8l2-2 4 4-2 2" stroke="#A78BFA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Customize & Edit</h3>
+        <p>Upload your image, edit text, add stickers, adjust colors, apply effects — full creative control in seconds.</p>
+      </div>
+      <div class="step-connector">
+        <svg width="60" height="20" viewBox="0 0 60 20" fill="none"><path d="M0 10h55M50 5l10 5-10 5" stroke="url(#sc2)" stroke-width="1.5" stroke-linecap="round"/><defs><linearGradient id="sc2" x1="0" y1="10" x2="60" y2="10"><stop stop-color="#A78BFA"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs></svg>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">
+          <svg width="32" height="32" fill="none" viewBox="0 0 32 32"><path d="M16 6v16M10 16l6 6 6-6" stroke="#10B981" stroke-width="1.5" stroke-linecap="round"/><path d="M6 26h20" stroke="#10B981" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Export & Publish</h3>
+        <p>Export PNG, JPG, or WebP at 2x resolution. High-quality, ready to upload directly to any platform.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATES SHOWCASE -->
+<section class="templates-section" id="templates">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Templates</div>
+      <h2 class="section-title">Start with a pro template,<br><span class="gradient-text">finish in minutes.</span></h2>
+      <p class="section-sub">Hundreds of hand-crafted templates designed to go viral. Updated weekly.</p>
+    </div>
+
+    <div class="template-filters">
+      <button class="tf-btn active" data-filter="all">All</button>
+      <button class="tf-btn" data-filter="gaming">Gaming</button>
+      <button class="tf-btn" data-filter="vlog">Vlog</button>
+      <button class="tf-btn" data-filter="tech">Tech</button>
+      <button class="tf-btn" data-filter="podcast">Podcast</button>
+      <button class="tf-btn" data-filter="education">Education</button>
+    </div>
+
+    <div class="templates-grid" id="templatesGrid">
+      <!-- Generated by JS -->
+    </div>
+
+    <div class="templates-cta">
+      <a href="editor.html" class="btn-primary">Browse All Templates →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Pricing</div>
+      <h2 class="section-title">Simple, transparent<br><span class="gradient-text">pricing for creators.</span></h2>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="plan-name">Free</div>
+        <div class="plan-price"><span class="price-num">$0</span><span class="price-period">/forever</span></div>
+        <div class="plan-desc">Perfect for getting started</div>
+        <ul class="plan-features">
+          <li><svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M2 7l3 3 7-6" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round"/></svg> 50 templates</li>
+          <li><svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M2 7l3 3 7-6" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round"/></svg> PNG/JPG export</li>
+          <li><svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M2 7l3 3 7-6" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round"/></svg> 5 saved projects</li>
+          <li><svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M2 7l3 3 7-6" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round"/></svg> Layer system</li>
+          <li class="muted"><svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M3 11l8-8M11 11L3 3" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/></svg> 2x export</li>
+          <li class="muted"><svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M3 11l8-8M11 11L3 3" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/></svg> Background remove</li>
+        </ul>
+        <a href="editor.html" class="plan-btn plan-btn-outline">Get Started</a>
+      </div>
+
+      <div class="pricing-card pricing-card-pro">
+        <div class="plan-badge">Most Popular</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price"><span class="price-num">$9</span><span class="price-period">/month</span></div>
+        <div class="plan-desc">For serious content creators</div>
+        <ul class="plan-features">
+          <li><svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M2 7l3 3 7-6" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round"/></svg> 500+ templates</li>
+          <li><svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M2 7l3 3 7-6" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round"/></svg> PNG/JPG/WebP export</li>
+          <li><svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M2 7l3 3 7-6" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round"/></svg> Unlimited projects</li>
+          <li><svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M2 7l3 3 7-6" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round"/></svg> 2x/4x export</li>
+          <li><svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M2 7l3 3 7-6" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round"/></svg> Background remove</li>
+          <li><svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M2 7l3 3 7-6" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round"/></svg> Priority support</li>
+        </ul>
+        <a href="editor.html" class="plan-btn plan-btn-primary">Start Free Trial</a>
+      </div>
+
+      <div class="pricing-card">
+        <div class="plan-name">Team</div>
+        <div class="plan-price"><span class="price-num">$29</span><span class="price-period">/month</span></div>
+        <div class="plan-desc">For agencies & creator teams</div>
+        <ul class="plan-features">
+          <li><svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M2 7l3 3 7-6" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round"/></svg> Everything in Pro</li>
+          <li><svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M2 7l3 3 7-6" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round"/></svg> 5 team seats</li>
+          <li><svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M2 7l3 3 7-6" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round"/></svg> Brand kit</li>
+          <li><svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M2 7l3 3 7-6" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round"/></svg> Custom templates</li>
+          <li><svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M2 7l3 3 7-6" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round"/></svg> Analytics</li>
+          <li><svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M2 7l3 3 7-6" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round"/></svg> API access</li>
+        </ul>
+        <a href="editor.html" class="plan-btn plan-btn-outline">Contact Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Testimonials</div>
+      <h2 class="section-title">Loved by <span class="gradient-text">200,000+ creators.</span></h2>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Azeel Studio replaced Canva for all my YouTube thumbnails. The layer system is incredibly powerful and the export quality is insane. My CTR went from 4% to 11% after switching."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#22D3EE,#A78BFA)">AK</div>
+          <div>
+            <div class="testi-name">Aditya Kumar</div>
+            <div class="testi-role">1.2M Subscribers · Tech Creator</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I create 15 thumbnails a week for my clients. Azeel Studio's templates and batch export are a game changer. Saves me 3 hours every single week."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#F59E0B,#EC4899)">SR</div>
+          <div>
+            <div class="testi-name">Sarah Rahman</div>
+            <div class="testi-role">Freelance Designer · Mumbai</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The mobile experience on Android is buttery smooth. I literally make thumbnails on my phone now while commuting. The PWA install works perfectly offline."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#10B981,#22D3EE)">MJ</div>
+          <div>
+            <div class="testi-name">Marcus Johnson</div>
+            <div class="testi-role">Gaming YouTuber · 450K Subs</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"As a podcast host, I needed consistent artwork fast. The podcast templates in Azeel are professional-grade. My listeners noticed the quality upgrade immediately."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#A78BFA,#EC4899)">PP</div>
+          <div>
+            <div class="testi-name">Priya Patel</div>
+            <div class="testi-role">Podcast Host · The Creator Lab</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Switched from Adobe Express and never looked back. The undo/redo is reliable, templates are fresh, and the text glow effects are exactly what gaming content needs."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#F59E0B,#22D3EE)">ZK</div>
+          <div>
+            <div class="testi-name">Zaid Khan</div>
+            <div class="testi-role">Esports Content Creator</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The free tier alone is more powerful than most paid tools. For a student creator on a budget, Azeel Studio is genuinely the best option out there."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#EC4899,#A78BFA)">LT</div>
+          <div>
+            <div class="testi-name">Lena Torres</div>
+            <div class="testi-role">Edu Creator · 80K Subscribers</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">FAQ</div>
+      <h2 class="section-title">Frequently asked<br><span class="gradient-text">questions.</span></h2>
+    </div>
+
+    <div class="faq-grid">
+      <div class="faq-item" data-faq>
+        <div class="faq-q">
+          <span>Is Azeel Studio really free?</span>
+          <svg class="faq-arrow" width="18" height="18" fill="none" viewBox="0 0 18 18"><path d="M4 7l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="faq-a">Yes! The free tier is genuinely powerful — 50 templates, full layer system, PNG/JPG export, and 5 saved projects. No credit card required to start.</div>
+      </div>
+
+      <div class="faq-item" data-faq>
+        <div class="faq-q">
+          <span>Does it work on mobile/Android?</span>
+          <svg class="faq-arrow" width="18" height="18" fill="none" viewBox="0 0 18 18"><path d="M4 7l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="faq-a">Absolutely. Azeel Studio is built mobile-first. It works smoothly on Android Chrome and iOS Safari with full touch gesture support — pinch to zoom, drag layers, swipe panels.</div>
+      </div>
+
+      <div class="faq-item" data-faq>
+        <div class="faq-q">
+          <span>What export formats are supported?</span>
+          <svg class="faq-arrow" width="18" height="18" fill="none" viewBox="0 0 18 18"><path d="M4 7l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="faq-a">Free users get PNG and JPG. Pro users additionally get WebP and transparent PNG. You can export at 1x, 2x, or custom scale for maximum quality.</div>
+      </div>
+
+      <div class="faq-item" data-faq>
+        <div class="faq-q">
+          <span>Can I use it offline?</span>
+          <svg class="faq-arrow" width="18" height="18" fill="none" viewBox="0 0 18 18"><path d="M4 7l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="faq-a">Yes! Install Azeel Studio as a PWA (Progressive Web App) from your browser. Once installed, the full editor works offline. Your projects are saved locally in your browser.</div>
+      </div>
+
+      <div class="faq-item" data-faq>
+        <div class="faq-q">
+          <span>Does Azeel Studio use AI?</span>
+          <svg class="faq-arrow" width="18" height="18" fill="none" viewBox="0 0 18 18"><path d="M4 7l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="faq-a">AI-powered background removal is available for Pro users via API integration. The editor itself runs 100% in your browser — no server required for core editing features.</div>
+      </div>
+
+      <div class="faq-item" data-faq>
+        <div class="faq-q">
+          <span>Are my designs private?</span>
+          <svg class="faq-arrow" width="18" height="18" fill="none" viewBox="0 0 18 18"><path d="M4 7l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="faq-a">Your designs are stored locally in your browser — we never upload your images to our servers. Export and project files stay entirely on your device.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="cta-orb cta-orb-1"></div>
+  <div class="cta-orb cta-orb-2"></div>
+  <div class="container">
+    <div class="cta-content">
+      <h2>Ready to create your<br><span class="gradient-text">next viral thumbnail?</span></h2>
+      <p>Join 200,000+ creators who already use Azeel Studio. Free forever. No signup needed.</p>
+      <div class="cta-actions">
+        <a href="editor.html" class="btn-primary btn-large">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l2.5 5 5.5.8-4 3.9.9 5.5L10 15l-4.9 2.7.9-5.5L2 8.8l5.5-.8L10 2z" fill="currentColor"/></svg>
+          Start Creating Now
+        </a>
+        <p class="cta-note">No account required · Free forever</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo footer-logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M4 4h8v8H4z" fill="url(#flg1)" rx="2"/>
+            <path d="M16 4h8v8h-8z" fill="url(#flg2)" opacity=".7"/>
+            <path d="M4 16h8v8H4z" fill="url(#flg3)" opacity=".7"/>
+            <rect x="16" y="16" width="8" height="8" rx="4" fill="url(#flg4)"/>
+            <defs>
+              <linearGradient id="flg1" x1="4" y1="4" x2="12" y2="12" gradientUnits="userSpaceOnUse"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+              <linearGradient id="flg2" x1="16" y1="4" x2="24" y2="12" gradientUnits="userSpaceOnUse"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+              <linearGradient id="flg3" x1="4" y1="16" x2="12" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+              <linearGradient id="flg4" x1="16" y1="16" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">Azeel <span class="logo-accent">Studio</span></span>
+      </a>
+      <p class="footer-tagline">Create thumbnails & reels fast — pro results.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-link" aria-label="Twitter">
+          <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><path d="M17 2.5s-1.5 1-2.5 1.2C13.6 2.7 12.6 2 11.5 2 9.6 2 8 3.6 8 5.5v1C5 6.5 3 5 1.5 3S1 7.5 3 8.5c-.5 0-1-.1-1.5-.3 0 2 1.5 3.6 3.5 4-.5.1-1 .2-1.5.1 1 2 3 3 5 3-1.5 1.5-4 2-6 1.5C4.5 17.5 7 18 9 18c6 0 9-5 9-9.3V8s1-1 1-2l-1.5 1c.5-.3.5-1.5 0-2-.5.5-1.5.5-1.5.5z" stroke="currentColor" stroke-width="1.2"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="YouTube">
+          <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><rect x="1" y="3" width="16" height="12" rx="3" stroke="currentColor" stroke-width="1.2"/><path d="M7 6.5l5 2.5-5 2.5V6.5z" fill="currentColor"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Instagram">
+          <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><rect x="2" y="2" width="14" height="14" rx="4" stroke="currentColor" stroke-width="1.2"/><circle cx="9" cy="9" r="3" stroke="currentColor" stroke-width="1.2"/><circle cx="13.5" cy="4.5" r="1" fill="currentColor"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="LinkedIn">
+          <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><rect x="1" y="1" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.2"/><path d="M5 7v6M5 5v.5M9 13v-3a1.5 1.5 0 013 0v3M9 7v6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-links-grid">
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="editor.html">Editor</a>
+        <a href="#templates">Templates</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#">Changelog</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="#">Getting Started</a>
+        <a href="#">Tutorials</a>
+        <a href="#">Blog</a>
+        <a href="#">API Docs</a>
+        <a href="#">Community</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Press Kit</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:hello@azeeltechnologies.com">hello@azeeltechnologies.com</a>
+        <a href="#">Support Center</a>
+        <a href="#">Bug Report</a>
+        <a href="#">Feature Request</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Azeel Technologies. All rights reserved. Built with ❤️ for creators worldwide.</p>
+    <div class="footer-bottom-links">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

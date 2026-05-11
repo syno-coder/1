@@ -1,0 +1,35 @@
+{
+  "name": "Azeel Studio",
+  "short_name": "Azeel",
+  "description": "Create thumbnails & reels fast — pro results.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0B0F19",
+  "theme_color": "#0B0F19",
+  "orientation": "any",
+  "categories": ["productivity", "design", "utilities"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Open Editor",
+      "short_name": "Editor",
+      "description": "Open the Azeel Studio canvas editor",
+      "url": "/editor.html",
+      "icons": [{ "src": "assets/icons/icon-192.svg", "sizes": "192x192" }]
+    }
+  ]
+}

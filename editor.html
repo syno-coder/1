@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0B0F19">
+<title>Editor — Azeel Studio</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="editor-body">
+
+<!-- TOP BAR -->
+<div class="editor-topbar">
+  <a href="index.html" class="etb-logo">
+    <div class="logo-icon">
+      <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+        <path d="M4 4h8v8H4z" fill="url(#elg1)"/><path d="M16 4h8v8h-8z" fill="url(#elg2)" opacity=".7"/>
+        <path d="M4 16h8v8H4z" fill="url(#elg3)" opacity=".7"/><rect x="16" y="16" width="8" height="8" rx="4" fill="url(#elg4)"/>
+        <defs>
+          <linearGradient id="elg1" x1="4" y1="4" x2="12" y2="12" gradientUnits="userSpaceOnUse"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+          <linearGradient id="elg2" x1="16" y1="4" x2="24" y2="12" gradientUnits="userSpaceOnUse"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+          <linearGradient id="elg3" x1="4" y1="16" x2="12" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+          <linearGradient id="elg4" x1="16" y1="16" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <span class="logo-text" style="font-size:0.95rem">Azeel <span class="logo-accent">Studio</span></span>
+  </a>
+
+  <div class="etb-tools">
+    <button class="etb-btn" id="btnUndo" title="Undo (Ctrl+Z)" disabled>
+      <svg width="15" height="15" fill="none" viewBox="0 0 15 15"><path d="M2 5h6a4 4 0 010 8H4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M2 5l3-3M2 5l3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+    </button>
+    <button class="etb-btn" id="btnRedo" title="Redo (Ctrl+Y)" disabled>
+      <svg width="15" height="15" fill="none" viewBox="0 0 15 15"><path d="M13 5H7a4 4 0 000 8h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M13 5l-3-3M13 5l-3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+    </button>
+    <div style="width:1px;height:20px;background:var(--border);margin:0 4px"></div>
+    <button class="etb-btn" id="btnGrid" title="Toggle Grid">
+      <svg width="15" height="15" fill="none" viewBox="0 0 15 15"><path d="M1 5h13M1 10h13M5 1v13M10 1v13" stroke="currentColor" stroke-width="1.1"/></svg>
+    </button>
+    <button class="etb-btn" id="btnSafeArea" title="Toggle Safe Area">
+      <svg width="15" height="15" fill="none" viewBox="0 0 15 15"><rect x="2" y="2" width="11" height="11" rx="1" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2 1"/></svg>
+    </button>
+    <button class="etb-btn" id="btnShortcuts" title="Keyboard Shortcuts">
+      <svg width="15" height="15" fill="none" viewBox="0 0 15 15"><rect x="1" y="3" width="13" height="9" rx="2" stroke="currentColor" stroke-width="1.1"/><path d="M4 6h1M7 6h1M10 6h1M4 9h7" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div class="etb-center">
+    <div class="canvas-size-display" id="canvasSizeDisplay" title="Change canvas size">1280 × 720</div>
+  </div>
+
+  <div class="etb-right">
+    <button class="etb-btn" id="btnSaveProject" title="Save Project (.azeel.json)">
+      <svg width="15" height="15" fill="none" viewBox="0 0 15 15"><path d="M2 13h11V5l-3-3H2v11z" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M5 1v4h5V1" stroke="currentColor" stroke-width="1.1"/><rect x="4" y="9" width="7" height="4" rx="1" stroke="currentColor" stroke-width="1.1"/></svg>
+    </button>
+    <button class="etb-btn" id="btnLoadProject" title="Load Project">
+      <svg width="15" height="15" fill="none" viewBox="0 0 15 15"><path d="M1 3h13M4 3V1h7v2M3 13h9a1 1 0 001-1V6a1 1 0 00-1-1H3a1 1 0 00-1 1v6a1 1 0 001 1z" stroke="currentColor" stroke-width="1.1"/></svg>
+    </button>
+    <button class="etb-export-btn" id="btnExport">
+      <svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M7 2v7M4 6l3 3 3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M2 11h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      Export
+    </button>
+  </div>
+</div>
+
+<!-- EDITOR LAYOUT -->
+<div class="editor-layout">
+
+  <!-- LEFT SIDEBAR TOOLS -->
+  <div class="editor-sidebar" id="editorSidebar">
+    <button class="sidebar-tool active" data-tool="select" title="Select (V)">
+      <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><path d="M3 3l5 12 3-5 5-3L3 3z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      <span>Select</span>
+    </button>
+    <button class="sidebar-tool" data-tool="upload" title="Upload Image">
+      <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><path d="M3 14h12M9 3v8M6 6l3-3 3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      <span>Upload</span>
+    </button>
+    <button class="sidebar-tool" data-tool="text" title="Add Text (T)">
+      <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><path d="M3 4h12M9 4v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6 14h6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <span>Text</span>
+    </button>
+    <button class="sidebar-tool" data-tool="shapes" title="Add Shapes">
+      <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><rect x="3" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.3"/><circle cx="13" cy="6" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M3 15l3.5-5 3.5 5H3z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><rect x="9" y="11" width="6" height="4" rx="1" stroke="currentColor" stroke-width="1.3"/></svg>
+      <span>Shapes</span>
+    </button>
+    <button class="sidebar-tool" data-tool="stickers" title="Stickers & Icons">
+      <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><path d="M9 2l1.9 3.8L15 6.7l-3 2.9.7 4.1L9 11.7l-3.7 2 .7-4.1-3-2.9 4.1-.9L9 2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      <span>Stickers</span>
+    </button>
+    <div class="sidebar-divider"></div>
+    <button class="sidebar-tool" data-tool="templates" title="Templates">
+      <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><rect x="2" y="2" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="10" y="2" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="2" y="10" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="10" y="10" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.3"/></svg>
+      <span>Templates</span>
+    </button>
+    <button class="sidebar-tool" data-tool="layers" title="Layers Panel">
+      <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><path d="M2 6l7-4 7 4-7 4-7-4z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M2 10l7 4 7-4" stroke="currentColor" stroke-width="1.3"/><path d="M2 14l7 4 7-4" stroke="currentColor" stroke-width="1.3" opacity=".4"/></svg>
+      <span>Layers</span>
+    </button>
+    <div class="sidebar-divider"></div>
+    <button class="sidebar-tool" data-tool="adjust" title="Image Adjustments">
+      <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><circle cx="6" cy="6" r="2" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="12" r="2" stroke="currentColor" stroke-width="1.3"/><path d="M2 6h2M8 6h8M2 12h8M14 12h2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      <span>Adjust</span>
+    </button>
+    <button class="sidebar-tool" data-tool="bgremove" title="Remove Background">
+      <svg width="18" height="18" fill="none" viewBox="0 0 18 18"><path d="M9 2a7 7 0 110 14A7 7 0 019 2z" stroke="currentColor" stroke-width="1.3"/><path d="M5 9l2.5 2.5 5-5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      <span>BG Remove</span>
+    </button>
+  </div>
+
+  <!-- LEFT PANEL -->
+  <div class="editor-panel" id="leftPanel">
+    <div class="panel-header">
+      <span class="panel-title" id="panelTitle">Upload</span>
+      <button class="panel-close" id="panelClose">
+        <svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="panel-content" id="panelContent">
+      <!-- Dynamic content injected by JS -->
+    </div>
+  </div>
+
+  <!-- CANVAS WORKSPACE -->
+  <div class="canvas-workspace" id="canvasWorkspace">
+    <div class="workspace-bg"></div>
+    <div id="gridOverlay" class="grid-overlay" style="display:none"></div>
+
+    <div class="canvas-container" id="canvasContainer">
+      <canvas id="mainCanvas" width="1280" height="720"></canvas>
+      <div id="safeAreaOverlay" class="safe-area-overlay" style="display:none"></div>
+      <div id="selectionOverlay" style="position:absolute;pointer-events:none;top:0;left:0"></div>
+    </div>
+
+    <!-- ZOOM CONTROLS -->
+    <div class="canvas-controls">
+      <button class="cc-btn" id="btnZoomOut" title="Zoom Out">
+        <svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M2 7h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <span class="cc-zoom" id="zoomDisplay">100%</span>
+      <button class="cc-btn" id="btnZoomIn" title="Zoom In">
+        <svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <div style="width:1px;height:16px;background:var(--border);margin:0 4px"></div>
+      <button class="cc-btn" id="btnZoomFit" title="Fit to Screen">Fit</button>
+      <button class="cc-btn" id="btnZoom100" title="100%">1:1</button>
+    </div>
+
+    <!-- Drag-drop upload overlay -->
+    <div id="dropOverlay" style="display:none;position:absolute;inset:0;background:rgba(34,211,238,0.08);border:2px dashed rgba(34,211,238,0.5);border-radius:8px;z-index:50;pointer-events:none;align-items:center;justify-content:center;flex-direction:column;gap:8px">
+      <svg width="48" height="48" fill="none" viewBox="0 0 48 48"><path d="M24 8v24M14 20l10-12 10 12" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"/><path d="M8 36h32" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"/></svg>
+      <span style="color:#22D3EE;font-weight:700;font-size:1rem">Drop image here</span>
+    </div>
+  </div>
+
+  <!-- RIGHT PROPERTIES PANEL -->
+  <div class="properties-panel" id="propertiesPanel">
+    <div class="props-tabs">
+      <button class="props-tab active" data-tab="properties">Properties</button>
+      <button class="props-tab" data-tab="layers">Layers</button>
+    </div>
+    <div class="props-content" id="propsContent">
+      <!-- Dynamic -->
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE BOTTOM BAR -->
+<div class="mobile-bottom-bar" id="mobileBottomBar">
+  <button class="mbb-btn active" data-mbtool="select">
+    <svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M4 4l6 14 3-6 6-3L4 4z" stroke="currentColor" stroke-width="1.3"/></svg>
+    <span>Select</span>
+  </button>
+  <button class="mbb-btn" data-mbtool="upload">
+    <svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M3 15h14M10 4v9M7 7l3-3 3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+    <span>Upload</span>
+  </button>
+  <button class="mbb-btn" data-mbtool="text">
+    <svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M4 5h12M10 5v11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span>Text</span>
+  </button>
+  <button class="mbb-btn" data-mbtool="layers">
+    <svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M2 7l8-4 8 4-8 4-8-4z" stroke="currentColor" stroke-width="1.3"/><path d="M2 12l8 4 8-4" stroke="currentColor" stroke-width="1.3"/></svg>
+    <span>Layers</span>
+  </button>
+  <button class="mbb-btn" data-mbtool="export" id="btnMobileExport">
+    <svg width="20" height="20" fill="none" viewBox="0 0 20 20"><path d="M10 3v10M6 9l4 4 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M3 16h14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+    <span>Export</span>
+  </button>
+</div>
+
+<!-- ===== MODALS ===== -->
+
+<!-- Canvas Size Modal -->
+<div class="modal-overlay" id="modalCanvasSize">
+  <div class="modal-box">
+    <h3 class="modal-title">Canvas Size</h3>
+    <p class="modal-sub">Choose a preset or enter custom dimensions.</p>
+    <div class="size-presets" id="sizePresets">
+      <div class="size-preset active" data-w="1280" data-h="720">
+        <div class="size-preset-name">YouTube Thumbnail</div>
+        <div class="size-preset-dim">1280 × 720</div>
+      </div>
+      <div class="size-preset" data-w="2560" data-h="1440">
+        <div class="size-preset-name">YouTube Banner</div>
+        <div class="size-preset-dim">2560 × 1440</div>
+      </div>
+      <div class="size-preset" data-w="1080" data-h="1920">
+        <div class="size-preset-name">Shorts / Reels</div>
+        <div class="size-preset-dim">1080 × 1920</div>
+      </div>
+      <div class="size-preset" data-w="1080" data-h="1080">
+        <div class="size-preset-name">Instagram Post</div>
+        <div class="size-preset-dim">1080 × 1080</div>
+      </div>
+      <div class="size-preset" data-w="820" data-h="312">
+        <div class="size-preset-name">Facebook Cover</div>
+        <div class="size-preset-dim">820 × 312</div>
+      </div>
+      <div class="size-preset" data-w="1200" data-h="628">
+        <div class="size-preset-name">Twitter / X Post</div>
+        <div class="size-preset-dim">1200 × 628</div>
+      </div>
+    </div>
+    <div class="modal-divider"></div>
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:16px">
+      <div style="flex:1">
+        <label class="prop-label">Width (px)</label>
+        <input type="number" class="prop-input" id="customWidth" value="1280" min="100" max="5000">
+      </div>
+      <div style="flex:1">
+        <label class="prop-label">Height (px)</label>
+        <input type="number" class="prop-input" id="customHeight" value="720" min="100" max="5000">
+      </div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:16px">
+      <p style="font-size:0.8rem;font-weight:600;margin-bottom:8px">When resizing:</p>
+      <label style="display:flex;align-items:center;gap:8px;font-size:0.8rem;cursor:pointer;margin-bottom:6px">
+        <input type="radio" name="resizeMode" value="scale" checked> Scale content to fit
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:0.8rem;cursor:pointer">
+        <input type="radio" name="resizeMode" value="keep"> Keep original positions
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-secondary" id="btnCancelSize">Cancel</button>
+      <button class="modal-btn modal-btn-primary" id="btnApplySize">Apply Size</button>
+    </div>
+  </div>
+</div>
+
+<!-- Export Modal -->
+<div class="modal-overlay" id="modalExport">
+  <div class="modal-box">
+    <h3 class="modal-title">Export Design</h3>
+    <p class="modal-sub">Export your design in high quality.</p>
+    <div class="export-preview" id="exportPreview">
+      <div style="color:var(--text3);font-size:0.8rem">Generating preview...</div>
+    </div>
+    <label class="prop-label">Format</label>
+    <div class="format-btns" style="margin-bottom:16px">
+      <button class="format-btn active" data-fmt="png">PNG</button>
+      <button class="format-btn" data-fmt="jpg">JPG</button>
+      <button class="format-btn" data-fmt="webp">WebP</button>
+    </div>
+    <label class="prop-label">Scale</label>
+    <div class="format-btns" style="margin-bottom:16px">
+      <button class="format-btn active" data-scale="1">1× <span style="font-size:0.65rem;opacity:0.6" id="scale1dim"></span></button>
+      <button class="format-btn" data-scale="2">2× <span style="font-size:0.65rem;opacity:0.6" id="scale2dim"></span></button>
+      <button class="format-btn" data-scale="custom">Custom</button>
+    </div>
+    <div id="customScaleWrap" style="display:none;margin-bottom:12px">
+      <label class="prop-label">Custom Scale</label>
+      <input type="number" class="prop-input" id="customScale" value="1.5" min="0.5" max="4" step="0.1" style="width:120px">
+    </div>
+    <div id="jpgQualityWrap" style="display:none">
+      <label class="prop-label">Quality: <span id="qualityVal">92</span>%</label>
+      <div class="quality-slider-wrap"><input type="range" class="prop-range" id="qualitySlider" min="60" max="100" value="92"></div>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:0.8rem;cursor:pointer;margin-bottom:20px">
+      <input type="checkbox" id="transparentBg"> Transparent background (PNG only)
+    </label>
+    <div class="progress-bar-wrap" id="exportProgress" style="display:none">
+      <div class="progress-bar-fill" id="exportProgressFill"></div>
+    </div>
+    <div id="exportFilename" style="font-size:0.75rem;color:var(--text3);margin-bottom:12px"></div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-secondary" id="btnCancelExport">Cancel</button>
+      <button class="modal-btn modal-btn-secondary" id="btnCopyClipboard">
+        <svg width="14" height="14" fill="none" viewBox="0 0 14 14" style="margin-right:4px"><rect x="4" y="4" width="9" height="9" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M3 10H2a1 1 0 01-1-1V2a1 1 0 011-1h7a1 1 0 011 1v1" stroke="currentColor" stroke-width="1.2"/></svg>
+        Copy
+      </button>
+      <button class="modal-btn modal-btn-primary" id="btnDownload">
+        <svg width="14" height="14" fill="none" viewBox="0 0 14 14" style="margin-right:4px"><path d="M7 2v8M4 7l3 3 3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M2 12h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        Download
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Shortcuts Modal -->
+<div class="modal-overlay" id="modalShortcuts">
+  <div class="modal-box" style="max-width:600px">
+    <h3 class="modal-title">Keyboard Shortcuts</h3>
+    <p class="modal-sub">Speed up your workflow with these shortcuts.</p>
+    <div class="shortcuts-grid">
+      <div class="shortcut-item"><span class="shortcut-label">Undo</span><div class="shortcut-key"><span class="key">Ctrl</span><span class="key">Z</span></div></div>
+      <div class="shortcut-item"><span class="shortcut-label">Redo</span><div class="shortcut-key"><span class="key">Ctrl</span><span class="key">Y</span></div></div>
+      <div class="shortcut-item"><span class="shortcut-label">Duplicate</span><div class="shortcut-key"><span class="key">Ctrl</span><span class="key">D</span></div></div>
+      <div class="shortcut-item"><span class="shortcut-label">Export</span><div class="shortcut-key"><span class="key">Ctrl</span><span class="key">S</span></div></div>
+      <div class="shortcut-item"><span class="shortcut-label">Delete</span><div class="shortcut-key"><span class="key">Del</span></div></div>
+      <div class="shortcut-item"><span class="shortcut-label">Select All</span><div class="shortcut-key"><span class="key">Ctrl</span><span class="key">A</span></div></div>
+      <div class="shortcut-item"><span class="shortcut-label">Add Text</span><div class="shortcut-key"><span class="key">T</span></div></div>
+      <div class="shortcut-item"><span class="shortcut-label">Move (fine)</span><div class="shortcut-key"><span class="key">↑↓←→</span></div></div>
+      <div class="shortcut-item"><span class="shortcut-label">Move (large)</span><div class="shortcut-key"><span class="key">Shift</span><span class="key">↑↓←→</span></div></div>
+      <div class="shortcut-item"><span class="shortcut-label">Deselect</span><div class="shortcut-key"><span class="key">Esc</span></div></div>
+      <div class="shortcut-item"><span class="shortcut-label">Zoom In</span><div class="shortcut-key"><span class="key">Ctrl</span><span class="key">+</span></div></div>
+      <div class="shortcut-item"><span class="shortcut-label">Zoom Out</span><div class="shortcut-key"><span class="key">Ctrl</span><span class="key">−</span></div></div>
+      <div class="shortcut-item"><span class="shortcut-label">Fit to Screen</span><div class="shortcut-key"><span class="key">Ctrl</span><span class="key">0</span></div></div>
+      <div class="shortcut-item"><span class="shortcut-label">Bring Forward</span><div class="shortcut-key"><span class="key">]</span></div></div>
+      <div class="shortcut-item"><span class="shortcut-label">Send Backward</span><div class="shortcut-key"><span class="key">[</span></div></div>
+      <div class="shortcut-item"><span class="shortcut-label">Close Modal</span><div class="shortcut-key"><span class="key">Esc</span></div></div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-primary" id="btnCloseShortcuts">Got it!</button>
+    </div>
+  </div>
+</div>
+
+<!-- BG Remove Modal -->
+<div class="modal-overlay" id="modalBgRemove">
+  <div class="modal-box" style="max-width:460px;text-align:center">
+    <div style="width:60px;height:60px;border-radius:16px;background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.2);display:flex;align-items:center;justify-content:center;margin:0 auto 20px">
+      <svg width="28" height="28" fill="none" viewBox="0 0 28 28"><path d="M14 3a11 11 0 110 22A11 11 0 0114 3z" stroke="#22D3EE" stroke-width="1.5"/><path d="M9 14l3.5 3.5 6.5-7" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </div>
+    <h3 class="modal-title">Background Removal</h3>
+    <p style="color:var(--text2);font-size:0.875rem;line-height:1.6;margin-bottom:20px">
+      This feature requires an AI API connection. To enable background removal, add your API key in the <code style="background:var(--bg2);padding:2px 6px;border-radius:4px;font-size:0.8rem">js/editor/state.js</code> file.
+    </p>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:left;margin-bottom:20px">
+      <code style="font-size:0.75rem;color:var(--cyan);line-height:1.8">
+        // In state.js — Line ~10<br>
+        BG_REMOVE_API_KEY: 'your-api-key-here'<br>
+        // Provider: remove.bg or ClipDrop
+      </code>
+    </div>
+    <div class="modal-actions" style="justify-content:center">
+      <a href="https://www.remove.bg/api" target="_blank" rel="noopener" class="modal-btn modal-btn-secondary">Get API Key</a>
+      <button class="modal-btn modal-btn-primary" id="btnCloseBgRemove">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Context Menu -->
+<div class="context-menu" id="contextMenu">
+  <div class="ctx-item" data-action="duplicate">
+    <svg width="14" height="14" fill="none" viewBox="0 0 14 14"><rect x="4" y="4" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M2 10V3a1 1 0 011-1h7" stroke="currentColor" stroke-width="1.2"/></svg>
+    Duplicate
+  </div>
+  <div class="ctx-item" data-action="bringForward">
+    <svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M7 10V4M4 7l3-3 3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Bring Forward
+  </div>
+  <div class="ctx-item" data-action="sendBackward">
+    <svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M7 4v6M4 7l3 3 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Send Backward
+  </div>
+  <div class="ctx-item" data-action="sendToBack">
+    <svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M7 2v8M3 8l4 4 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Send to Back
+  </div>
+  <div class="ctx-divider"></div>
+  <div class="ctx-item" data-action="lock">
+    <svg width="14" height="14" fill="none" viewBox="0 0 14 14"><rect x="2" y="6" width="10" height="7" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M4 6V4a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.2"/></svg>
+    Lock Layer
+  </div>
+  <div class="ctx-divider"></div>
+  <div class="ctx-item danger" data-action="delete">
+    <svg width="14" height="14" fill="none" viewBox="0 0 14 14"><path d="M2 4h10M5 4V2h4v2M5 6v5M9 6v5M3 4l1 8h6l1-8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+    Delete
+  </div>
+</div>
+
+<!-- Toast container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Hidden file input -->
+<input type="file" id="fileInput" accept="image/*" style="display:none">
+<input type="file" id="projectInput" accept=".json" style="display:none">
+
+<script type="module" src="js/editor/init.js"></script>
+</body>
+</html>
